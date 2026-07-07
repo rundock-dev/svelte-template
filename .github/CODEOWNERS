@@ -1,0 +1,10 @@
+# Default owners for everything. Replace with your team/usernames.
+* @dockrun-dev/frontend
+
+# Design system + tokens — changes here ripple across the whole UI.
+/src/app.css @dockrun-dev/design-system
+/src/lib/components/ @dockrun-dev/design-system
+/docs/ui/ @dockrun-dev/design-system
+
+# CI / release infrastructure.
+/.github/ @dockrun-dev/platform

@@ -1,0 +1,37 @@
+name: UI task
+description: A UI/design-system change (new page, component, or visual work)
+labels: [ui]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before starting, the implementer must read `docs/ui/UI_AGENT_BOOTSTRAP.md`.
+        UI work is not done without updated Playwright coverage.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should exist when this is done? Link a design if there is one.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New page / route
+        - New component
+        - Change existing component
+        - Layout / responsive fix
+        - Accessibility fix
+    validations:
+      required: true
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Definition of done
+      options:
+        - label: Uses semantic design tokens only (no raw colours / arbitrary values)
+        - label: Responsive on mobile and desktop
+        - label: Accessible (keyboard, focus, labels, contrast)
+        - label: Playwright coverage added/updated and passing

@@ -1,0 +1,6 @@
+# Allow crawling everything by default. Tighten per environment (block staging).
+User-agent: *
+Disallow:
+
+# Point crawlers at the sitemap. Update the host before production.
+Sitemap: https://example.com/sitemap.xml

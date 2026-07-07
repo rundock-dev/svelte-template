@@ -1,0 +1,260 @@
+/*
+ * ============================================================================
+ *  DESIGN TOKENS — the single source of truth for every visual value.
+ * ============================================================================
+ *
+ *  This file is the ONLY place raw colours, radii, shadows, and motion values
+ *  are allowed to appear. Components consume the *semantic* tokens below
+ *  (bg-background, text-foreground, bg-primary, rounded-lg, shadow-md, …) and
+ *  never hardcode a hex/oklch/hsl value or an arbitrary Tailwind class.
+ *
+ *  Editing the design:
+ *    1. Change a value in the `:root` / `.dark` blocks below.
+ *    2. Every component updates automatically — no component edits needed.
+ *
+ *  To regenerate this file for a new brand, run the design-discovery prompt
+ *  chain in docs/ui/setup/. Full reference: docs/ui/DESIGN_TOKENS.md.
+ *
+ *  Tailwind v4 is CSS-first: there is no tailwind.config.ts. Tokens are mapped
+ *  into Tailwind utilities via the `@theme` block at the bottom.
+ * ============================================================================
+ */
+
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/* Dark mode is class-based (mode-watcher toggles `.dark` on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ----------------------------------------------------------------------------
+ *  1. SEMANTIC COLOUR TOKENS
+ * ----------------------------------------------------------------------------
+ *  Values are HSL channels (readable + easy to hand-edit). Each pairs a
+ *  surface with its readable foreground. This is a brand-NEUTRAL placeholder
+ *  palette — swap it via the design-discovery prompt.
+ */
+:root {
+	--background: hsl(0 0% 100%);
+	--foreground: hsl(222 47% 11%);
+
+	--card: hsl(0 0% 100%);
+	--card-foreground: hsl(222 47% 11%);
+
+	--popover: hsl(0 0% 100%);
+	--popover-foreground: hsl(222 47% 11%);
+
+	--primary: hsl(222 89% 55%);
+	--primary-foreground: hsl(0 0% 100%);
+
+	--secondary: hsl(210 40% 96%);
+	--secondary-foreground: hsl(222 47% 11%);
+
+	--muted: hsl(210 40% 96%);
+	--muted-foreground: hsl(215 16% 47%);
+
+	--accent: hsl(210 40% 96%);
+	--accent-foreground: hsl(222 47% 11%);
+
+	--destructive: hsl(0 72% 51%);
+	--destructive-foreground: hsl(0 0% 100%);
+
+	--success: hsl(142 71% 40%);
+	--success-foreground: hsl(0 0% 100%);
+
+	--warning: hsl(38 92% 50%);
+	--warning-foreground: hsl(38 92% 12%);
+
+	--info: hsl(199 89% 48%);
+	--info-foreground: hsl(0 0% 100%);
+
+	--border: hsl(214 32% 91%);
+	--input: hsl(214 32% 91%);
+	--ring: hsl(222 89% 55%);
+
+	/* Radius — one base, everything else derives from it. */
+	--radius: 0.625rem;
+
+	/* Elevation — the only shadows allowed. */
+	--shadow-xs: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+	--shadow-sm: 0 1px 3px 0 hsl(222 47% 11% / 0.1), 0 1px 2px -1px hsl(222 47% 11% / 0.1);
+	--shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1), 0 2px 4px -2px hsl(222 47% 11% / 0.1);
+	--shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -4px hsl(222 47% 11% / 0.1);
+	--shadow-xl: 0 20px 25px -5px hsl(222 47% 11% / 0.1), 0 8px 10px -6px hsl(222 47% 11% / 0.1);
+}
+
+.dark {
+	--background: hsl(222 47% 7%);
+	--foreground: hsl(210 40% 98%);
+
+	--card: hsl(222 47% 10%);
+	--card-foreground: hsl(210 40% 98%);
+
+	--popover: hsl(222 47% 10%);
+	--popover-foreground: hsl(210 40% 98%);
+
+	--primary: hsl(217 91% 60%);
+	--primary-foreground: hsl(222 47% 11%);
+
+	--secondary: hsl(217 33% 17%);
+	--secondary-foreground: hsl(210 40% 98%);
+
+	--muted: hsl(217 33% 17%);
+	--muted-foreground: hsl(215 20% 65%);
+
+	--accent: hsl(217 33% 17%);
+	--accent-foreground: hsl(210 40% 98%);
+
+	--destructive: hsl(0 63% 50%);
+	--destructive-foreground: hsl(210 40% 98%);
+
+	--success: hsl(142 71% 45%);
+	--success-foreground: hsl(0 0% 100%);
+
+	--warning: hsl(38 92% 50%);
+	--warning-foreground: hsl(38 92% 12%);
+
+	--info: hsl(199 89% 55%);
+	--info-foreground: hsl(222 47% 11%);
+
+	--border: hsl(217 33% 20%);
+	--input: hsl(217 33% 22%);
+	--ring: hsl(217 91% 60%);
+
+	--shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+	--shadow-sm: 0 1px 3px 0 hsl(0 0% 0% / 0.4), 0 1px 2px -1px hsl(0 0% 0% / 0.4);
+	--shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -2px hsl(0 0% 0% / 0.4);
+	--shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.5), 0 4px 6px -4px hsl(0 0% 0% / 0.5);
+	--shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.6), 0 8px 10px -6px hsl(0 0% 0% / 0.6);
+}
+
+/*
+ * ----------------------------------------------------------------------------
+ *  2. MAP TOKENS INTO TAILWIND
+ * ----------------------------------------------------------------------------
+ *  `@theme inline` makes utilities reference the CSS var (so they flip in dark
+ *  mode) instead of baking in the resolved value. This is what turns the tokens
+ *  above into `bg-background`, `text-primary`, `border-border`, `rounded-lg`,
+ *  `shadow-md`, `z-modal`, `ease-emphasized`, etc.
+ */
+@theme inline {
+	/* Colours */
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	/* Radius scale (derived from --radius) */
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2xl: calc(var(--radius) + 8px);
+
+	/* Shadows */
+	--shadow-xs: var(--shadow-xs);
+	--shadow-sm: var(--shadow-sm);
+	--shadow-md: var(--shadow-md);
+	--shadow-lg: var(--shadow-lg);
+	--shadow-xl: var(--shadow-xl);
+
+	/* Typography — self-contained system stacks (no web-font download by default;
+	   see docs/quality/PERFORMANCE_STANDARD.md for adding a brand font). */
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
+		'Apple Color Emoji', 'Segoe UI Emoji';
+	--font-mono:
+		ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', monospace;
+
+	/* Motion — the only easing curves + durations components should use. */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+	--ease-decelerate: cubic-bezier(0, 0, 0, 1);
+	--duration-fast: 120ms;
+	--duration-base: 200ms;
+	--duration-slow: 320ms;
+
+	/* Z-index scale — named layers so overlays never fight with magic numbers. */
+	--z-base: 0;
+	--z-dropdown: 1000;
+	--z-sticky: 1100;
+	--z-overlay: 1200;
+	--z-modal: 1300;
+	--z-popover: 1400;
+	--z-toast: 1500;
+	--z-tooltip: 1600;
+
+	/* Layout — max content widths for Container. Breakpoints use Tailwind's
+	   defaults (sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1536). */
+	--container-prose: 42rem;
+	--container-content: 72rem;
+	--container-wide: 96rem;
+}
+
+/*
+ * ----------------------------------------------------------------------------
+ *  3. BASE LAYER
+ * ----------------------------------------------------------------------------
+ */
+@layer base {
+	*,
+	*::before,
+	*::after {
+		border-color: var(--color-border);
+	}
+
+	html {
+		/* Native form controls + scrollbars follow the theme. */
+		color-scheme: light dark;
+	}
+
+	body {
+		background-color: var(--color-background);
+		color: var(--color-foreground);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	/* Visible focus for keyboard users everywhere — never remove this without a
+	   replacement. See docs/quality/ACCESSIBILITY_STANDARD.md. */
+	:focus-visible {
+		outline: 2px solid var(--color-ring);
+		outline-offset: 2px;
+	}
+
+	/* Respect users who ask for less motion. */
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}

@@ -1,0 +1,8 @@
+// Compound component barrel. Import the whole set from one place:
+//   import { Card, CardHeader, CardTitle, CardContent } from '$lib/components/ui';
+export { default as Card } from './Card.svelte';
+export { default as CardHeader } from './CardHeader.svelte';
+export { default as CardTitle } from './CardTitle.svelte';
+export { default as CardDescription } from './CardDescription.svelte';
+export { default as CardContent } from './CardContent.svelte';
+export { default as CardFooter } from './CardFooter.svelte';

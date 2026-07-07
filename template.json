@@ -1,0 +1,15 @@
+{
+	"template": "svelte-engineering-standard",
+	"version": "1.0.0",
+	"description": "Production-grade SvelteKit template: semantic design tokens, typed accessible components, route groups, and Playwright by default. Design-system-first, TypeScript-first, Tailwind-first, AI-friendly.",
+	"features": [
+		"sveltekit",
+		"typescript",
+		"tailwindcss",
+		"design-tokens",
+		"playwright",
+		"vitest",
+		"ai-rules",
+		"prompt-library"
+	]
+}

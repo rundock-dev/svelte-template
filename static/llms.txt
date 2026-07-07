@@ -1,0 +1,16 @@
+# Svelte Engineering Standard
+
+> A production-ready SvelteKit template: design-system-first, TypeScript-first,
+> Tailwind-first, Playwright-first. Replace this file's content with your product's.
+
+## What this is
+An opinionated SvelteKit starter with semantic design tokens, typed accessible
+components, and end-to-end tests by default.
+
+## Docs
+- Architecture: /docs (see docs/README.md in the repository)
+- Design system: docs/ui/DESIGN_TOKENS.md, docs/ui/COMPONENT_RULES.md
+- Testing: docs/quality/PLAYWRIGHT_STANDARD.md
+
+## Contact
+- Replace with your contact / support URL.
